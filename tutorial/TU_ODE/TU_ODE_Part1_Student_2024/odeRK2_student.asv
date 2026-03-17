@@ -1,0 +1,106 @@
+function [t, y] = odeRK2_student(odeFunc,a,b,h,y0)
+% Description:
+% % [TO-DO] Write Comment Section 
+% % [TO-DO] Write Comment Section 
+% % [TO-DO] Write Comment Section 
+%
+% Input variables:
+% odeFunc:    Name of a function file that calculates dy/dt.  
+% % [TO-DO] Write Comment Section 
+% % [TO-DO] Write Comment Section 
+% % [TO-DO] Write Comment Section 
+
+
+
+
+
+    % Variable Initialization
+    N = (b-a)/h;
+    y=zeros(1,N+1);
+    t=zeros(1,N+1);
+
+    % Initial Condition
+    t(1) = a;  y(1) = y0;
+    
+
+    % RK Design Parameters    
+    alpha=1;
+    beta=alpha;
+    C1=0.5;
+    C2=1-C1;
+
+    % ODE Solver
+    for i = 1:N
+        t(i+1) = t(i) + h;
+
+        % [First-point Gradient]
+        K1 = odeFunc(t(i),y(i));
+      
+        % [Second-point Gradient]
+        % calculate t2=t(i)+alpha*h
+        % [TO-DO] your code goes here    
+        t2= t(i)+alpha*h;
+
+        % calculate y2=y(i)+ beta*K1*h
+        % [TO-DO] your code goes here    
+        y2=y(i)+ beta*K1*h;
+
+        % Calculate: K2   using t2 and y2
+        % [TO-DO] your code goes here    
+        K2= odeFunc(t2,y2);
+
+        % Estimate: y(i+1) using RK2
+        % [TO-DO] your code goes here    
+        y(i+1)= y(i)+(C1*K1 + C2*K2)*h;
+
+        
+    end
+
+end  % END OF FUNCTION
+
+function [t, y] = odeRK4_student(@odeFunc_RC,a,b,h,y0)
+
+	N = (tf - t0) / h + 1;
+    y2=zeros(1,N+1);
+    t=zeros(1,N+1);
+	y2 = 0;
+	t2 = 0;
+	y3 = 0;
+	t3 = 0;
+
+	ti = t0;
+	y[0] = y0;
+
+	double C1 = 1.0/6.0;
+	double C2 = 4.0/6.0;
+	double C3 = C1;
+	double alpha2 = 0.5;
+	double alpha3 = 1.0;
+	double beta21 = 0.5;
+	double beta31 = -1.0;
+	double beta32 = 2.0;
+	double K1 = 0, K2 = 0, K3 = 0;	
+
+
+	for i = 1:N
+
+		K1 = odeFunc(ti, y[i]);
+
+	
+		t2 = ti + alpha2 * h;
+
+		y2 = y[i] + beta21 * K1 * h;
+
+		K2 = odeFunc(t2, y2);
+
+		t3 = ti + alpha3 * h;
+		y3 = y[i] + (beta31 * K1 + beta32 * K2) * h;
+
+		K3 = odeFunc(t3,y3);
+	
+		y[i + 1] = y[i] + (C1 * K1 + C2 * K2+ C3*K3) * h;
+
+		ti += h;
+    end
+
+end
